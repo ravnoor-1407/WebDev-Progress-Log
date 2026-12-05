@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@<%= post.username %> on Threads</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("threads_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <%- include("partials/sidenav", { activeTab: "home" }) %>
+
+  <div class="page-layout subpage-layout">
+    <main class="center-column">
+      <header class="subpage-header">
+        <a href="/posts" class="back-pill">← Back</a>
+        <h1 class="feed-title">Thread</h1>
+        <div class="subpage-header-right">
+          <span class="post-id-badge">ID: <%= post.id.slice(0, 8) %>…</span>
+        </div>
+      </header>
+
+      <section class="feed-card">
+        <article class="post-card">
+          <div class="avatar-col">
+            <div class="avatar-wrap">
+              <img
+                src="<%= avatarFor(post.username, post.avatar) %>"
+                alt="<%= post.username %>"
+                class="avatar-img"
+              />
+            </div>
+            <% if (post.replies && post.replies.length > 0) { %>
+              <div class="thread-line"></div>
+            <% } %>
+          </div>
+
+          <div class="post-main">
+            <div class="post-header">
+              <div class="author-line">
+                <span class="author-handle"><%= post.username %></span>
+                <% if (post.verified) { %>
+                  <span class="verified-icon" title="Verified">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" fill="#0095f6"/>
+                      <path d="M8.5 12.3 10.8 14.6 15.6 9.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                <% } %>
+                <span class="post-time"><%= post.timeAgo || "Just now" %></span>
+              </div>
+            </div>
+
+            <div class="detail-meta-row">
+              <span class="post-id-badge">Post ID: <%= post.id %></span>
+            </div>
+
+            <div class="post-text detail-post-text"><%- formatContent(post.content) %></div>
+
+            <% if (post.sublabel) { %>
+              <div class="post-sublabel"><%= post.sublabel %></div>
+            <% } %>
+
+            <% if (post.images && post.images.length > 0) { %>
+              <div class="photo-gallery <%= post.images.length > 1 ? 'multi' : 'single' %>">
+                <% for (let img of post.images) { %>
+                  <div class="photo-tile">
+                    <img src="<%= img %>" alt="Post media by <%= post.username %>" />
+                  </div>
+                <% } %>
+              </div>
+            <% } %>
+
+            <div class="engagement-row">
+              <div class="engagement-left">
+                <span class="engage-btn">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8.1 3.7 4.5 7.2 4.5c2 0 3.7 1 4.8 2.6 1.1-1.6 2.8-2.6 4.8-2.6 3.5 0 5.6 3.6 4.4 6.8-1.7 4.5-9.2 9.2-9.2 9.2Z"/>
+                  </svg>
+                  <span class="engage-count"><%= formatCount(post.likes ?? 0) %></span>
+                </span>
+                <span class="engage-btn">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.2-1L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/>
+                  </svg>
+                  <span class="engage-count"><%= formatCount(post.repliesCount ?? 0) %></span>
+                </span>
+                <span class="engage-btn">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m17 2 4 4-4 4"/>
+                    <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+                    <path d="m7 22-4-4 4-4"/>
+                    <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+                  </svg>
+                  <span class="engage-count"><%= formatCount(post.reposts ?? 0) %></span>
+                </span>
+                <span class="engage-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 3 10 14"/>
+                    <path d="m21 3-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1L21 3Z"/>
+                  </svg>
+                  <span class="engage-count"><%= formatCount(post.shares ?? 0) %></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="post-crud-bar">
+              <a href="/posts/<%= post.id %>/edit" class="crud-btn">Edit Post</a>
+              <form method="POST" action="/posts/<%= post.id %>?_method=DELETE" class="inline-form">
+                <button type="submit" class="crud-btn remove-btn">Delete Post</button>
+              </form>
+              <a href="/posts" class="crud-btn">All Threads</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="replies-header">Replies</div>
+
+        <% if (post.replies && post.replies.length > 0) { %>
+          <% for (let reply of post.replies) { %>
+            <article class="post-card">
+              <div class="avatar-col">
+                <div class="avatar-wrap">
+                  <img
+                    src="<%= avatarFor(reply.username, reply.avatar) %>"
+                    alt="<%= reply.username %>"
+                    class="avatar-img"
+                  />
+                </div>
+              </div>
+              <div class="post-main">
+                <div class="post-header">
+                  <div class="author-line">
+                    <span class="author-handle"><%= reply.username %></span>
+                    <% if (reply.verified) { %>
+                      <span class="verified-icon" title="Verified">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" fill="#0095f6"/>
+                          <path d="M8.5 12.3 10.8 14.6 15.6 9.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    <% } %>
+                    <span class="post-time"><%= reply.timeAgo %></span>
+                  </div>
+                </div>
+                <div class="post-text"><%- formatContent(reply.content) %></div>
+              </div>
+            </article>
+          <% } %>
+        <% } else { %>
+          <div class="empty-feed">
+            <p>No replies on this thread yet.</p>
+          </div>
+        <% } %>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home • Threads</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("threads_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <%- include("partials/sidenav", { activeTab: "home" }) %>
+
+  <div class="page-layout">
+    <!-- Center Feed Column -->
+    <main class="center-column">
+      <header class="feed-top-header">
+        <div class="feed-title-group">
+          <span class="feed-title" id="feedHeaderTitle">For you</span>
+          <button type="button" class="filter-reset-pill" id="resetFilterBtn" style="display: none;">Clear filter ×</button>
+        </div>
+        <div class="header-icon-group">
+          <button type="button" class="header-icon-btn" id="mediaFilterBtn" title="Show posts with photos only">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"/>
+              <circle cx="8.5" cy="9.5" r="1.5"/>
+              <path d="m21 16-5-5-6 6-3-3-4 4"/>
+            </svg>
+          </button>
+          <a href="/posts/new" class="header-icon-btn" title="New post">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M12 8v8M8 12h8"/>
+            </svg>
+          </a>
+          <button type="button" class="header-icon-btn" id="headerThemeBtn" title="Toggle light/dark theme" aria-label="Toggle theme">
+            <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+          <button type="button" class="header-icon-btn" id="sortToggleBtn" title="Sort by most liked">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="8.5" cy="12" r="1" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1" fill="currentColor"/>
+              <circle cx="15.5" cy="12" r="1" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="feed-card" aria-label="Threads feed">
+        <!-- Top "What's new?" Composer Row -->
+        <div class="composer-row">
+          <div class="avatar-wrap">
+            <img src="<%= currentUserAvatar %>" alt="Your avatar" class="avatar-img" />
+          </div>
+          <a href="/posts/new" class="composer-trigger">What's new?</a>
+          <a href="/posts/new" class="btn-outline-post">Post</a>
+        </div>
+
+        <!-- Profile View Panel (shown when Profile sidebar tab is selected) -->
+        <div id="profilePanel" class="view-panel">
+          <div class="profile-header-box">
+            <div>
+              <div class="profile-meta-title">Your Threads</div>
+              <div class="profile-meta-sub">@threads.member • Saved &amp; personal threads</div>
+            </div>
+            <img src="<%= currentUserAvatar %>" alt="Your profile avatar" class="profile-avatar-lg" />
+          </div>
+          <div class="form-actions" style="justify-content: flex-start; margin-top: 14px;">
+            <a href="/posts/new" class="btn-solid-submit">New Thread</a>
+            <button type="button" class="btn-outline-post" id="showAllFromProfile">Back to Feed</button>
+          </div>
+        </div>
+
+        <!-- Insights View Panel (shown when Insights sidebar tab is selected) -->
+        <div id="insightsPanel" class="view-panel">
+          <div class="profile-meta-title">Threads Insights</div>
+          <div class="profile-meta-sub">Live summary across all <%= posts.length %> threads</div>
+          <div class="insights-grid">
+            <div class="insight-stat">
+              <div class="insight-val"><%= posts.length %></div>
+              <div class="insight-lbl">Threads</div>
+            </div>
+            <div class="insight-stat">
+              <div class="insight-val"><%= formatCount(posts.reduce((s, p) => s + (p.likes || 0), 0)) %></div>
+              <div class="insight-lbl">Total Likes</div>
+            </div>
+            <div class="insight-stat">
+              <div class="insight-val"><%= formatCount(posts.reduce((s, p) => s + (p.repliesCount || 0), 0)) %></div>
+              <div class="insight-lbl">Replies</div>
+            </div>
+            <div class="insight-stat">
+              <div class="insight-val"><%= formatCount(posts.reduce((s, p) => s + (p.reposts || 0), 0)) %></div>
+              <div class="insight-lbl">Reposts</div>
+            </div>
+          </div>
+        </div>
+
+        <% if (posts.length === 0) { %>
+          <div class="empty-feed">
+            <p>No threads yet. Start the conversation!</p>
+            <a href="/posts/new" class="btn-solid-submit">Create a Thread</a>
+          </div>
+        <% } else { %>
+          <div id="postsContainer">
+            <% posts.forEach((post, idx) => { %>
+              <article
+                class="post-card"
+                data-post-id="<%= post.id %>"
+                data-index="<%= idx %>"
+                data-likes="<%= post.likes ?? 0 %>"
+                data-has-images="<%= (post.images && post.images.length > 0) ? 'true' : 'false' %>"
+                data-verified="<%= post.verified ? 'true' : 'false' %>"
+                data-search="<%= (post.username + ' ' + post.content).toLowerCase() %>"
+              >
+                <div class="avatar-col">
+                  <a href="/posts/<%= post.id %>" class="avatar-wrap" title="View @<%= post.username %>'s thread">
+                    <img
+                      src="<%= avatarFor(post.username, post.avatar) %>"
+                      alt="<%= post.username %>"
+                      class="avatar-img"
+                    />
+                    <span class="avatar-follow-badge" aria-hidden="true">+</span>
+                  </a>
+                </div>
+
+                <div class="post-main">
+                  <div class="post-header">
+                    <div class="author-line">
+                      <a href="/posts/<%= post.id %>" class="author-handle"><%= post.username %></a>
+                      <% if (post.verified) { %>
+                        <span class="verified-icon" title="Verified">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" fill="#0095f6"/>
+                            <path d="M8.5 12.3 10.8 14.6 15.6 9.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      <% } %>
+                      <a href="/posts/<%= post.id %>" class="post-time"><%= post.timeAgo || "Just now" %></a>
+                    </div>
+
+                    <div class="post-menu-wrap">
+                      <button
+                        type="button"
+                        class="more-dots-btn"
+                        aria-label="Post options"
+                        aria-expanded="false"
+                        title="More options"
+                        data-menu-toggle
+                      >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <circle cx="5" cy="12" r="1.6"/>
+                          <circle cx="12" cy="12" r="1.6"/>
+                          <circle cx="19" cy="12" r="1.6"/>
+                        </svg>
+                      </button>
+
+                      <div class="post-dropdown" role="menu">
+                        <a href="/posts/<%= post.id %>" class="dropdown-item" role="menuitem">
+                          <span>Show in details</span>
+                          <span>→</span>
+                        </a>
+                        <a href="/posts/<%= post.id %>/edit" class="dropdown-item" role="menuitem">
+                          <span>Edit post</span>
+                          <span>✎</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <form method="POST" action="/posts/<%= post.id %>?_method=DELETE">
+                          <button type="submit" class="dropdown-item danger" role="menuitem">
+                            <span>Delete post</span>
+                            <span>🗑</span>
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+
+                  <a href="/posts/<%= post.id %>" class="post-text-link">
+                    <div class="post-text"><%- formatContent(post.content) %></div>
+                  </a>
+
+                  <% if (post.sublabel) { %>
+                    <div class="post-sublabel"><%= post.sublabel %></div>
+                  <% } %>
+
+                  <% if (post.images && post.images.length > 0) { %>
+                    <div class="photo-gallery <%= post.images.length > 1 ? 'multi' : 'single' %>">
+                      <% for (let img of post.images) { %>
+                        <a href="/posts/<%= post.id %>" class="photo-tile">
+                          <img src="<%= img %>" alt="Post media by <%= post.username %>" loading="lazy" />
+                        </a>
+                      <% } %>
+                    </div>
+                  <% } %>
+
+                  <!-- Threads Engagement Icons Row -->
+                  <div class="engagement-row">
+                    <div class="engagement-left">
+                      <button type="button" class="engage-btn" data-like-btn data-id="<%= post.id %>" data-raw-count="<%= post.likes ?? 0 %>" aria-pressed="false" title="Like">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8.1 3.7 4.5 7.2 4.5c2 0 3.7 1 4.8 2.6 1.1-1.6 2.8-2.6 4.8-2.6 3.5 0 5.6 3.6 4.4 6.8-1.7 4.5-9.2 9.2-9.2 9.2Z"/>
+                        </svg>
+                        <span class="engage-count" data-count><%= formatCount(post.likes ?? 0) %></span>
+                      </button>
+
+                      <a href="/posts/<%= post.id %>" class="engage-btn" title="Show in details & replies">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.2-1L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/>
+                        </svg>
+                        <span class="engage-count"><%= formatCount(post.repliesCount ?? 0) %></span>
+                      </a>
+
+                      <button type="button" class="engage-btn" data-repost-btn data-raw-count="<%= post.reposts ?? 0 %>" aria-pressed="false" title="Repost">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m17 2 4 4-4 4"/>
+                          <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+                          <path d="m7 22-4-4 4-4"/>
+                          <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+                        </svg>
+                        <span class="engage-count" data-count><%= formatCount(post.reposts ?? 0) %></span>
+                      </button>
+
+                      <button type="button" class="engage-btn" data-share-btn data-share-url="/posts/<%= post.id %>" title="Copy thread link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 3 10 14"/>
+                          <path d="m21 3-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1L21 3Z"/>
+                        </svg>
+                        <span class="engage-count"><%= formatCount(post.shares ?? 0) %></span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="engage-btn" data-bookmark-btn data-id="<%= post.id %>" aria-pressed="false" title="Save">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Direct REST Action Controls Below Engagement Icons -->
+                  <div class="post-crud-bar">
+                    <a href="/posts/<%= post.id %>" class="crud-btn detail-btn">Show in Details</a>
+                    <a href="/posts/<%= post.id %>/edit" class="crud-btn">Edit</a>
+                    <form method="POST" action="/posts/<%= post.id %>?_method=DELETE" class="inline-form">
+                      <button type="submit" class="crud-btn remove-btn">Delete Post</button>
+                    </form>
+                  </div>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+
+          <div id="searchEmptyState" class="empty-feed" style="display: none;">
+            <p id="emptyMessage">No threads match this filter.</p>
+            <button type="button" class="btn-outline-post" id="emptyResetBtn">Show all threads</button>
+          </div>
+        <% } %>
+      </section>
+    </main>
+
+    <!-- Right Sidebar (Search + Follow Suggestions) -->
+    <aside class="right-sidebar" aria-label="Search and suggestions">
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="feedSearch" type="search" placeholder="Search" aria-label="Search threads" />
+        <button type="button" id="verifiedFilterBtn" title="Toggle verified accounts only">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M7 12h10M10 18h4"/>
+          </svg>
+        </button>
+      </div>
+
+      <section class="suggestions-panel">
+        <h2 class="suggestions-title">Follow suggestions</h2>
+
+        <% for (let s of followSuggestions) { %>
+          <div class="suggestion-item">
+            <img src="<%= s.avatar %>" alt="<%= s.username %>" class="avatar-img" />
+            <div class="suggestion-info">
+              <div class="suggestion-handle">
+                <span><%= s.username %></span>
+                <% if (s.verified) { %>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="#0095f6"/>
+                    <path d="M8.5 12.3 10.8 14.6 15.6 9.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                <% } %>
+              </div>
+              <div class="suggestion-name"><%= s.name %></div>
+              <div class="suggestion-bio" style="white-space: pre-line;"><%= s.bio %></div>
+              <div class="suggestion-followers"><%= s.followers %></div>
+            </div>
+            <button type="button" class="follow-btn" data-follow-btn data-user="<%= s.username %>">Follow</button>
+          </div>
+        <% } %>
+      </section>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      function fmtCount(n) {
+        if (n >= 1000) {
+          const val = (n / 1000).toFixed(1);
+          return (val.endsWith(".0") ? val.slice(0, -2) : val) + "K";
+        }
+        return String(n);
+      }
+
+      // Persist liked, saved, followed IDs in localStorage
+      const readSet = (key) => {
+        try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
+        catch { return new Set(); }
+      };
+      const writeSet = (key, set) => {
+        try { localStorage.setItem(key, JSON.stringify([...set])); } catch {}
+      };
+
+      const likedSet = readSet("threads_liked");
+      const savedSet = readSet("threads_saved");
+      const followedSet = readSet("threads_followed");
+
+      // Header theme button syncs with the same localStorage key as sidebar button
+      const headerThemeBtn = document.getElementById("headerThemeBtn");
+      if (headerThemeBtn) {
+        headerThemeBtn.addEventListener("click", () => {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          const next = isDark ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("threads_theme", next); } catch {}
+        });
+      }
+
+      // Toggle "..." dropdown menu per post
+      document.querySelectorAll("[data-menu-toggle]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const menu = btn.nextElementSibling;
+          const isOpen = menu.classList.contains("open");
+          document.querySelectorAll(".post-dropdown.open").forEach((m) => m.classList.remove("open"));
+          if (!isOpen) {
+            menu.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+          } else {
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".post-dropdown.open").forEach((m) => m.classList.remove("open"));
+        document.querySelectorAll("[data-menu-toggle]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+      });
+
+      // Restore & handle Like toggles
+      document.querySelectorAll("[data-like-btn]").forEach((btn) => {
+        const id = btn.getAttribute("data-id");
+        const svg = btn.querySelector("svg path");
+        const countEl = btn.querySelector("[data-count]");
+        const base = parseInt(btn.getAttribute("data-raw-count"), 10) || 0;
+
+        if (likedSet.has(id)) {
+          btn.classList.add("liked");
+          btn.setAttribute("aria-pressed", "true");
+          svg.setAttribute("fill", "currentColor");
+          countEl.textContent = fmtCount(base + 1);
+        }
+
+        btn.addEventListener("click", () => {
+          const liked = btn.classList.toggle("liked");
+          btn.setAttribute("aria-pressed", String(liked));
+          if (liked) {
+            likedSet.add(id);
+            svg.setAttribute("fill", "currentColor");
+            countEl.textContent = fmtCount(base + 1);
+          } else {
+            likedSet.delete(id);
+            svg.setAttribute("fill", "none");
+            countEl.textContent = fmtCount(base);
+          }
+          writeSet("threads_liked", likedSet);
+          if (state.tab === "activity") applyFilters();
+        });
+      });
+
+      // Repost toggle
+      document.querySelectorAll("[data-repost-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const active = btn.getAttribute("aria-pressed") === "true";
+          btn.setAttribute("aria-pressed", String(!active));
+          const countEl = btn.querySelector("[data-count]");
+          const base = parseInt(btn.getAttribute("data-raw-count"), 10) || 0;
+          countEl.textContent = fmtCount(active ? base : base + 1);
+        });
+      });
+
+      // Copy link share button
+      document.querySelectorAll("[data-share-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const url = window.location.origin + btn.getAttribute("data-share-url");
+          if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+          btn.title = "Link copied!";
+        });
+      });
+
+      // Restore & handle Bookmark toggles
+      document.querySelectorAll("[data-bookmark-btn]").forEach((btn) => {
+        const id = btn.getAttribute("data-id");
+        const svg = btn.querySelector("svg path");
+
+        if (savedSet.has(id)) {
+          btn.classList.add("bookmarked");
+          btn.setAttribute("aria-pressed", "true");
+          svg.setAttribute("fill", "currentColor");
+        }
+
+        btn.addEventListener("click", () => {
+          const saved = btn.classList.toggle("bookmarked");
+          btn.setAttribute("aria-pressed", String(saved));
+          svg.setAttribute("fill", saved ? "currentColor" : "none");
+          if (saved) savedSet.add(id); else savedSet.delete(id);
+          writeSet("threads_saved", savedSet);
+          if (state.tab === "profile") applyFilters();
+        });
+      });
+
+      // Restore & handle Follow / Following toggles
+      document.querySelectorAll("[data-follow-btn]").forEach((btn) => {
+        const user = btn.getAttribute("data-user");
+        if (followedSet.has(user)) {
+          btn.classList.add("following");
+          btn.textContent = "Following";
+        }
+        btn.addEventListener("click", () => {
+          const following = btn.classList.toggle("following");
+          btn.textContent = following ? "Following" : "Follow";
+          if (following) followedSet.add(user); else followedSet.delete(user);
+          writeSet("threads_followed", followedSet);
+        });
+      });
+
+      // Unified Sidebar / Topic / Search Filtering
+      const state = {
+        tab: "home",
+        topic: "",
+        mediaOnly: false,
+        verifiedOnly: false,
+        sortByLikes: false,
+        query: ""
+      };
+
+      const topicKeywords = {
+        lifestyle: ["flower", "lifestyle", "peonies", "latte"],
+        nature: ["mountain", "nature", "alpine", "ridge"],
+        cars: ["porsche", "motorsport", "gt3", "moon"]
+      };
+
+      const topicLabels = {
+        lifestyle: "Flowers & Lifestyle",
+        nature: "Mountains & Nature",
+        cars: "Porsche, Motorsports & Moon"
+      };
+
+      const postsContainer = document.getElementById("postsContainer");
+      const searchInput = document.getElementById("feedSearch");
+      const headerTitle = document.getElementById("feedHeaderTitle");
+      const resetPill = document.getElementById("resetFilterBtn");
+      const profilePanel = document.getElementById("profilePanel");
+      const insightsPanel = document.getElementById("insightsPanel");
+      const mediaFilterBtn = document.getElementById("mediaFilterBtn");
+      const sortToggleBtn = document.getElementById("sortToggleBtn");
+      const verifiedFilterBtn = document.getElementById("verifiedFilterBtn");
+      const emptyState = document.getElementById("searchEmptyState");
+      const emptyMsg = document.getElementById("emptyMessage");
+
+      function updateNavHighlights() {
+        document.querySelectorAll("[data-nav-tab]").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("data-nav-tab") === state.tab);
+        });
+        document.querySelectorAll("[data-topic]").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("data-topic") === state.topic);
+        });
+        if (mediaFilterBtn) mediaFilterBtn.classList.toggle("active", state.mediaOnly);
+        if (sortToggleBtn) sortToggleBtn.classList.toggle("active", state.sortByLikes);
+      }
+
+      function applyFilters() {
+        updateNavHighlights();
+
+        if (profilePanel) profilePanel.classList.toggle("active", state.tab === "profile");
+        if (insightsPanel) insightsPanel.classList.toggle("active", state.tab === "insights");
+
+        // Sort cards if needed
+        if (postsContainer) {
+          const cards = Array.from(postsContainer.querySelectorAll(".post-card"));
+          cards.sort((a, b) => {
+            if (state.sortByLikes) {
+              return (parseInt(b.getAttribute("data-likes"), 10) || 0) - (parseInt(a.getAttribute("data-likes"), 10) || 0);
+            }
+            return (parseInt(a.getAttribute("data-index"), 10) || 0) - (parseInt(b.getAttribute("data-index"), 10) || 0);
+          });
+          cards.forEach((c) => postsContainer.appendChild(c));
+        }
+
+        let title = "For you";
+        if (state.tab === "activity") title = "Activity (Liked)";
+        else if (state.tab === "profile") title = "Profile (Saved)";
+        else if (state.tab === "insights") title = "Insights";
+        else if (state.topic) title = topicLabels[state.topic] || "Filtered";
+        else if (state.mediaOnly) title = "Media threads";
+        else if (state.sortByLikes) title = "Most liked";
+        headerTitle.textContent = title;
+
+        const hasFilter = state.tab !== "home" || state.topic !== "" || state.mediaOnly || state.verifiedOnly || state.sortByLikes || state.query !== "";
+        resetPill.style.display = hasFilter ? "inline-flex" : "none";
+
+        const cards = document.querySelectorAll("#postsContainer .post-card");
+        let visible = 0;
+        cards.forEach((card) => {
+          const id = card.getAttribute("data-post-id");
+          const hay = card.getAttribute("data-search") || "";
+          const hasImg = card.getAttribute("data-has-images") === "true";
+          const isVerified = card.getAttribute("data-verified") === "true";
+
+          let ok = true;
+          if (state.query && !hay.includes(state.query)) ok = false;
+          if (state.mediaOnly && !hasImg) ok = false;
+          if (state.verifiedOnly && !isVerified) ok = false;
+          if (state.topic && topicKeywords[state.topic]) {
+            ok = topicKeywords[state.topic].some((kw) => hay.includes(kw));
+          }
+          if (state.tab === "activity") {
+            ok = ok && likedSet.has(id);
+          } else if (state.tab === "profile") {
+            ok = ok && savedSet.has(id);
+          }
+
+          card.style.display = ok ? "" : "none";
+          if (ok) visible++;
+        });
+
+        if (emptyState) {
+          emptyState.style.display = visible === 0 ? "flex" : "none";
+          if (state.tab === "activity" && visible === 0) {
+            emptyMsg.textContent = "Tap the heart icon on any thread to see your liked activity here.";
+          } else if (state.tab === "profile" && visible === 0) {
+            emptyMsg.textContent = "Tap the bookmark icon on any thread to save it to your profile.";
+          } else {
+            emptyMsg.textContent = "No threads match your current filter.";
+          }
+        }
+      }
+
+      function resetAllFilters() {
+        state.tab = "home";
+        state.topic = "";
+        state.mediaOnly = false;
+        state.verifiedOnly = false;
+        state.sortByLikes = false;
+        state.query = "";
+        if (searchInput) searchInput.value = "";
+        applyFilters();
+      }
+
+      // Wire up left sidebar nav clicks directly on /posts
+      document.querySelectorAll("[data-nav-tab]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const tab = link.getAttribute("data-nav-tab");
+          if (tab === "search") {
+            state.tab = "home";
+            applyFilters();
+            if (searchInput) {
+              searchInput.focus();
+              searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            return;
+          }
+          state.tab = tab;
+          state.topic = "";
+          applyFilters();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-nav-reset]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          resetAllFilters();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-topic]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const t = el.getAttribute("data-topic");
+          state.tab = "home";
+          state.topic = state.topic === t ? "" : t;
+          applyFilters();
+        });
+      });
+
+      if (mediaFilterBtn) {
+        mediaFilterBtn.addEventListener("click", () => {
+          state.mediaOnly = !state.mediaOnly;
+          applyFilters();
+        });
+      }
+
+      if (sortToggleBtn) {
+        sortToggleBtn.addEventListener("click", () => {
+          state.sortByLikes = !state.sortByLikes;
+          applyFilters();
+        });
+      }
+
+      if (verifiedFilterBtn) {
+        verifiedFilterBtn.addEventListener("click", () => {
+          state.verifiedOnly = !state.verifiedOnly;
+          verifiedFilterBtn.querySelector("svg").setAttribute("stroke", state.verifiedOnly ? "#0095f6" : "#999999");
+          applyFilters();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          state.query = searchInput.value.trim().toLowerCase();
+          applyFilters();
+        });
+      }
+
+      if (resetPill) resetPill.addEventListener("click", resetAllFilters);
+      const emptyResetBtn = document.getElementById("emptyResetBtn");
+      if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAllFilters);
+      const showAllFromProfile = document.getElementById("showAllFromProfile");
+      if (showAllFromProfile) showAllFromProfile.addEventListener("click", resetAllFilters);
+
+      // Handle ?tab= or ?topic= query params when arriving from subpages
+      const params = new URLSearchParams(window.location.search);
+      const initTab = params.get("tab");
+      const initTopic = params.get("topic");
+      if (initTab === "search" && searchInput) {
+        searchInput.focus();
+      } else if (initTab && ["home", "activity", "profile", "insights"].includes(initTab)) {
+        state.tab = initTab;
+      }
+      if (initTopic && topicKeywords[initTopic]) {
+        state.topic = initTopic;
+      }
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>

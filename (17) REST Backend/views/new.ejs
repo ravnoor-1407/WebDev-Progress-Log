@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Thread • Threads</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("threads_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <%- include("partials/sidenav", { activeTab: "new" }) %>
+
+  <div class="page-layout subpage-layout">
+    <main class="center-column">
+      <header class="subpage-header">
+        <a href="/posts" class="back-pill">← Back</a>
+        <h1 class="feed-title">New thread</h1>
+        <div class="subpage-header-right"></div>
+      </header>
+
+      <section class="feed-card form-card">
+        <div class="edit-author-banner">
+          <div class="edit-author-left">
+            <img src="<%= currentUserAvatar %>" alt="Your avatar" class="avatar-img" />
+            <div>
+              <div class="author-handle">Start a thread</div>
+              <div class="post-time">Share what's new with @mentions and #hashtags</div>
+            </div>
+          </div>
+        </div>
+
+        <% if (error) { %>
+          <div class="form-error"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/posts" class="thread-form">
+          <label class="form-label" for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            value="<%= formData.username %>"
+            placeholder="e.g. apnacollege"
+            required
+          />
+
+          <label class="form-label" for="content">What's new?</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="5"
+            placeholder="Write your thread here... Use @mentions or #hashtags"
+            required
+          ><%= formData.content %></textarea>
+
+          <label class="form-label" for="imageUrl">Image URL (optional)</label>
+          <input
+            id="imageUrl"
+            name="imageUrl"
+            type="text"
+            value="<%= formData.imageUrl %>"
+            placeholder="https://example.com/photo.jpg"
+          />
+
+          <div class="form-actions">
+            <a href="/posts" class="btn-outline-post">Cancel</a>
+            <button type="submit" class="btn-solid-submit">Post</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

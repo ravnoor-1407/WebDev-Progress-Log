@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Thread • Threads</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("threads_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <%- include("partials/sidenav", { activeTab: "home" }) %>
+
+  <div class="page-layout subpage-layout">
+    <main class="center-column">
+      <header class="subpage-header">
+        <a href="/posts/<%= post.id %>" class="back-pill">← Cancel</a>
+        <h1 class="feed-title">Edit thread</h1>
+        <div class="subpage-header-right">
+          <a href="/posts" class="back-link">Home</a>
+        </div>
+      </header>
+
+      <section class="feed-card form-card">
+        <div class="edit-author-banner">
+          <div class="edit-author-left">
+            <img
+              src="<%= avatarFor(post.username, post.avatar) %>"
+              alt="<%= post.username %>"
+              class="avatar-img"
+            />
+            <div>
+              <div class="author-line">
+                <span class="author-handle">@<%= post.username %></span>
+                <% if (post.verified) { %>
+                  <span class="verified-icon" title="Verified">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" fill="#0095f6"/>
+                      <path d="M8.5 12.3 10.8 14.6 15.6 9.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                <% } %>
+              </div>
+              <div class="post-time">Editing existing post</div>
+            </div>
+          </div>
+          <span class="post-id-badge">ID: <%= post.id.slice(0, 8) %>…</span>
+        </div>
+
+        <% if (error) { %>
+          <div class="form-error"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/posts/<%= post.id %>?_method=PATCH" class="thread-form">
+          <label class="form-label" for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            value="<%= post.username %>"
+            required
+          />
+
+          <label class="form-label" for="content">Thread content</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="6"
+            placeholder="Start a thread..."
+            required
+          ><%= post.content %></textarea>
+
+          <label class="form-label" for="imageUrl">Image URL(s) (optional, comma-separated)</label>
+          <input
+            id="imageUrl"
+            name="imageUrl"
+            type="text"
+            value="<%= (post.images || []).join(', ') %>"
+            placeholder="https://... or /images/post-porsche.jpg"
+          />
+
+          <div class="form-actions">
+            <a href="/posts/<%= post.id %>" class="btn-outline-post">Cancel</a>
+            <button type="submit" class="btn-solid-submit">Save changes</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

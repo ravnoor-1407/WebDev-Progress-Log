@@ -1,0 +1,13 @@
+REST (Representational State Transfer)
+REST is an architectural style that defines a set of constraints to be used for creating web services.
+RESTful APIs are designed to take advantage of existing protocols. While REST can be used over nearly any protocol, it usually takes advantage of HTTP when used for Web APIs.
+RESTful web services work by using HTTP requests to perform CRUD (Create, Read, Update, Delete) operations on resources. 
+These resources are identified by URLs, and the operations are performed using standard HTTP methods such as GET, POST, PUT, DELETE, etc.
+
+CRUD Operations in RESTful APIs:
+
+GET: Retrieve a resource or a collection of resources.
+POST: Submit data to create a new resource on the server.
+PUT: Update an existing resource on the server.
+PATCH: Partially update an existing resource on the server.
+DELETE: Remove a resource from the server.
