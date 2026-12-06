@@ -8,39 +8,47 @@
         <link rel="stylesheet" href="styles.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
         <title>Spotify - Web Player: Music for everyone</title>
     </head>
     <body>
         <div class="main">
+            <!-- Hidden Inputs for Pure CSS Tab Switching and Play State -->
+            <input type="radio" name="sidebar-tab" id="tab-home" class="toggle-input" checked>
+            <input type="radio" name="sidebar-tab" id="tab-search" class="toggle-input">
+            <input type="checkbox" id="play-toggle" class="toggle-input">
+
+            <!-- Side Navbar -->
             <div class="sidebar">
+                <!-- Navigation Options -->
                 <div class="nav">
                     <div class="nav-logo">
-                        <img src="./assets/logo.png">
+                        <img src="./assets/logo.png" alt="Spotify">
                         <a href="#">Spotify</a>
                     </div>
 
-                    <div class="nav-option" style="opacity: 1;">
+                    <label for="tab-home" class="nav-option nav-home">
                         <i class="fa-solid fa-house"></i>
-                        <a href="#">Home</a>
-                    </div>
+                        <span>Home</span>
+                    </label>
 
-                    <div class="nav-option">
+                    <label for="tab-search" class="nav-option nav-search">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <a href="#">Search</a>
-                    </div>
+                        <span>Search</span>
+                    </label>
                 </div>
 
+                <!-- Your Library -->
                 <div class="library">
                     <div class="options">
                         <div class="lib-option nav-option">
-                            <img src="./assets/library_icon.png">
+                            <img src="./assets/library_icon.png" alt="Library">
                             <a href="#">Your Library</a>
                         </div>
 
                         <div class="icons">
-                            <i class="fa-solid fa-plus"></i>
-                            <i class="fa-solid fa-arrow-right"></i>
+                            <i class="fa-solid fa-plus" title="Create playlist or folder"></i>
+                            <i class="fa-solid fa-arrow-right" title="Show more"></i>
                         </div>
                     </div>
 
@@ -57,122 +65,523 @@
                             <button class="badge">Browse podcasts</button>
                         </div>
                     </div>
+
+                    <!-- Sidebar Footer -->
+                    <div class="sidebar-footer">
+                        <div class="sidebar-links">
+                            <a href="#">Legal</a>
+                            <a href="#">Safety &amp; Privacy Center</a>
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Cookies</a>
+                            <a href="#">About Ads</a>
+                            <a href="#">Accessibility</a>
+                        </div>
+                        <button class="lang-btn">
+                            <i class="fa-solid fa-globe"></i>
+                            English
+                        </button>
+                    </div>
                 </div>
             </div>
 
+            <!-- Main Working Page -->
             <div class="main-content">
+                <!-- Top Sticky Navbar -->
                 <div class="sticky-nav">
-                    <div class="sticky-nav-icons">
-                        <img src="./assets/backward_icon.png">
-                        <img src="./assets/forward_icon.png" class="hide">
+                    <div class="sticky-nav-left">
+                        <div class="sticky-nav-icons">
+                            <label for="tab-home" class="nav-circle-btn" title="Go back">
+                                <img src="./assets/backward_icon.png" alt="Back">
+                            </label>
+                            <label for="tab-search" class="nav-circle-btn hide" title="Go forward">
+                                <img src="./assets/forward_icon.png" alt="Forward">
+                            </label>
+                        </div>
+
+                        <div class="search-bar-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" placeholder="What do you want to play?">
+                        </div>
                     </div>
 
                     <div class="sticky-nav-options">
                         <button class="badge nav-item hide">Explore Premium</button>
-                        <button class="badge nav-item dark-badge"><i class="fa-regular fa-circle-down" style="margin-right: 0.3rem;"></i>Install App</button>
-                        <i class="fa-regular fa-user nav-item"></i>
+                        <button class="badge nav-item dark-badge"><i class="fa-regular fa-circle-down"></i>Install App</button>
+                        <button class="nav-circle-btn nav-item" title="What's New">
+                            <i class="fa-regular fa-bell"></i>
+                        </button>
+                        <button class="nav-circle-btn user-btn" title="Account">
+                            <i class="fa-regular fa-user"></i>
+                        </button>
                     </div>
                 </div>
 
-                <h2>Recently Played</h2>
-                <div class="album-card-container">
-                    <div class="album-card">
-                        <img src="./assets/card1img.jpeg" class="album-image">
-                        <p class="album-title">Top 50 - Global</p>
-                        <p class="album-info">Your daily updates of most played tracks globally</p>
+                <!-- Hidden Inputs for Pure CSS Category Filters -->
+                <input type="radio" name="category-filter" id="filter-all" class="toggle-input" checked>
+                <input type="radio" name="category-filter" id="filter-music" class="toggle-input">
+                <input type="radio" name="category-filter" id="filter-podcasts" class="toggle-input">
+
+                <!-- Filter Pills -->
+                <div class="filter-pills">
+                    <label for="filter-all" class="filter-pill pill-all">All</label>
+                    <label for="filter-music" class="filter-pill pill-music">Music</label>
+                    <label for="filter-podcasts" class="filter-pill pill-podcasts">Podcasts</label>
+                </div>
+
+                <!-- Quick Picks -->
+                <div class="quick-picks music-section">
+                    <div class="quick-pick-card">
+                        <img src="./assets/card12img.jpeg" alt="Liked Songs">
+                        <span>Liked Songs</span>
+                        <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
                     </div>
 
-                    <div class="album-card">
-                        <img src="./assets/card2img.jpeg" class="album-image">
-                        <p class="album-title">Mahiye Jinna Sohna</p>
-                        <p class="album-info">Darshan Raval · Single</p>
+                    <div class="quick-pick-card">
+                        <img src="./assets/card1img.jpeg" alt="Top 50 - Global">
+                        <span>Top 50 - Global</span>
+                        <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                    </div>
+
+                    <div class="quick-pick-card">
+                        <img src="./assets/card2img.jpeg" alt="Today's Top Hits">
+                        <span>Today's Top Hits</span>
+                        <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                    </div>
+
+                    <div class="quick-pick-card">
+                        <img src="./assets/card3img.jpeg" alt="Lofi Beats">
+                        <span>Lofi Beats</span>
+                        <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                    </div>
+
+                    <div class="quick-pick-card">
+                        <img src="./assets/card7img.jpeg" alt="Hot Hits India">
+                        <span>Hot Hits India</span>
+                        <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                    </div>
+
+                    <div class="quick-pick-card">
+                        <img src="./assets/card8img.jpeg" alt="Chill Hits">
+                        <span>Chill Hits</span>
+                        <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
                     </div>
                 </div>
 
-                <h2> Trending near you</h2>
-                <div class="album-card-container">
-                    <div class="album-card">
-                        <img src="./assets/card2img.jpeg" class="album-image">
-                        <p class="album-title">Mahiye Jinna Sohna</p>
-                        <p class="album-info">Darshan Raval · Single</p>
+                <!-- Recently Played Section -->
+                <div class="music-section">
+                    <div class="section-header">
+                        <h2>Recently Played</h2>
+                        <a href="#" class="show-all">Show all</a>
                     </div>
+                    <div class="album-card-container">
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card1img.jpeg" class="album-image" alt="Top 50 - Global">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Top 50 - Global</p>
+                            <p class="album-info">Your daily update of the most played tracks right now - Global.</p>
+                        </div>
 
-                    <div class="album-card">
-                        <img src="./assets/card3img.jpeg" class="album-image">
-                        <p class="album-title">Mere Paas Tum Ho</p>
-                        <p class="album-info">Silent Ocean · Lofi Mix</p>
-                    </div>
-                    
-                    <div class="album-card">
-                        <img src="./assets/card4img.jpeg" class="album-image">
-                        <p class="album-title">Naa Ready (Alter Ego)</p>
-                        <p class="album-info">LEO · Anirudh Ravichander</p>
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card2img.jpeg" class="album-image" alt="Today's Top Hits">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Today's Top Hits</p>
+                            <p class="album-info">The biggest songs in the world right now. Updated daily.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card3img.jpeg" class="album-image" alt="Lofi Beats">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Lofi Beats</p>
+                            <p class="album-info">Chill beats, lofi vibes, new tracks every week for focus.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card7img.jpeg" class="album-image" alt="Hot Hits India">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Hot Hits India</p>
+                            <p class="album-info">The hottest tracks across India. Acoustic, indie and pop.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card8img.jpeg" class="album-image" alt="Chill Hits">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Chill Hits</p>
+                            <p class="album-info">Kick back to the best new and recent chill hits.</p>
+                        </div>
                     </div>
                 </div>
 
-                <h2>Featured Charts</h2>
-                <div class="album-card-container">
-                    <div class="album-card">
-                        <img src="./assets/card5img.jpeg" class="album-image">
-                        <p class="album-title">Top Songs – Global</p>
-                        <p class="album-info">Weekly music charts · Updated every Friday</p>
+                <!-- Trending near you Section -->
+                <div class="music-section">
+                    <div class="section-header">
+                        <h2>Trending near you</h2>
+                        <a href="#" class="show-all">Show all</a>
                     </div>
+                    <div class="album-card-container">
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/album_picture.jpeg" class="album-image" alt="Daylight">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Daylight</p>
+                            <p class="album-info">David Kushner · Single</p>
+                        </div>
 
-                    <div class="album-card">
-                        <img src="./assets/card6img.jpeg" class="album-image">
-                        <p class="album-title">Top Songs – India</p>
-                        <p class="album-info">Weekly music charts · Updated every Friday</p>
-                    </div>
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card9img.jpeg" class="album-image" alt="Midnight Synth">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Midnight Synth</p>
+                            <p class="album-info">Electric pop and late-night neon grooves.</p>
+                        </div>
 
-                    <div class="album-card">
-                        <img src="./assets/card1img.jpeg" class="album-image">
-                        <p class="album-title">Top 50 - Global</p>
-                        <p class="album-info">Your daily updates of most played tracks globally</p>
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card4img.jpeg" class="album-image" alt="Beast Mode">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Beast Mode</p>
+                            <p class="album-info">Get your beast mode on with high-energy hip-hop.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card10img.jpeg" class="album-image" alt="Peaceful Piano">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Peaceful Piano</p>
+                            <p class="album-info">Peaceful piano to help you slow down, breathe, and relax.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card12img.jpeg" class="album-image" alt="Liked Songs">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Liked Songs</p>
+                            <p class="album-info">Playlist · 142 liked songs</p>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Featured Charts Section -->
+                <div class="music-section">
+                    <div class="section-header">
+                        <h2>Featured Charts</h2>
+                        <a href="#" class="show-all">Show all</a>
+                    </div>
+                    <div class="album-card-container">
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card5img.jpeg" class="album-image" alt="Top Songs - Global">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Top Songs - Global</p>
+                            <p class="album-info">Your weekly update of the most played tracks right now - Global.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card6img.jpeg" class="album-image" alt="Top Songs - India">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Top Songs - India</p>
+                            <p class="album-info">Your weekly update of the most played tracks right now - India.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card1img.jpeg" class="album-image" alt="Top 50 - Global">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Top 50 - Global</p>
+                            <p class="album-info">Your daily update of the most played tracks right now - Global.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card11img.jpeg" class="album-image" alt="Viral 50 - Global">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Viral 50 - Global</p>
+                            <p class="album-info">Your daily update of the most viral tracks right now - Global.</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card7img.jpeg" class="album-image" alt="India's Indie Radar">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">India's Indie Radar</p>
+                            <p class="album-info">Fresh acoustic and indie hits rising across the country.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Podcasts Section -->
+                <div class="podcast-section">
+                    <div class="section-header">
+                        <h2>Popular Podcasts</h2>
+                        <a href="#" class="show-all">Show all</a>
+                    </div>
+                    <div class="album-card-container">
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card13img.jpeg" class="album-image" alt="The Tech Briefing">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">The Tech Briefing</p>
+                            <p class="album-info">Spotify Original · Daily tech &amp; AI insights</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card14img.jpeg" class="album-image" alt="Midnight Stories">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Midnight Stories</p>
+                            <p class="album-info">Spotify Original · Late-night audio drama</p>
+                        </div>
+
+                        <div class="album-card">
+                            <div class="album-image-wrapper">
+                                <img src="./assets/card15img.jpeg" class="album-image" alt="Deep Focus Sessions">
+                                <label for="play-toggle" class="play-btn" title="Play / Pause"><i class="fa-solid fa-play"></i><i class="fa-solid fa-pause"></i></label>
+                            </div>
+                            <p class="album-title">Deep Focus Sessions</p>
+                            <p class="album-info">Spotify Original · Productivity &amp; mindfulness</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Section -->
                 <div class="footer">
-                    <div class="line">
+                    <div class="footer-top">
+                        <div class="footer-columns">
+                            <div class="footer-col">
+                                <h4>Company</h4>
+                                <a href="#">About</a>
+                                <a href="#">Jobs</a>
+                                <a href="#">For the Record</a>
+                            </div>
 
+                            <div class="footer-col">
+                                <h4>Communities</h4>
+                                <a href="#">For Artists</a>
+                                <a href="#">Developers</a>
+                                <a href="#">Advertising</a>
+                                <a href="#">Investors</a>
+                                <a href="#">Vendors</a>
+                            </div>
+
+                            <div class="footer-col">
+                                <h4>Useful links</h4>
+                                <a href="#">Support</a>
+                                <a href="#">Free Mobile App</a>
+                            </div>
+
+                            <div class="footer-col">
+                                <h4>Spotify Plans</h4>
+                                <a href="#">Premium Individual</a>
+                                <a href="#">Premium Duo</a>
+                                <a href="#">Premium Family</a>
+                                <a href="#">Premium Student</a>
+                                <a href="#">Spotify Free</a>
+                            </div>
+                        </div>
+
+                        <div class="footer-socials">
+                            <a href="#" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="social-btn" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="line"></div>
+
+                    <div class="footer-bottom">
+                        <div class="footer-legal">
+                            <a href="#">Legal</a>
+                            <a href="#">Safety &amp; Privacy Center</a>
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Cookies</a>
+                            <a href="#">About Ads</a>
+                            <a href="#">Accessibility</a>
+                        </div>
+                        <p class="copyright">&copy; 2026 Spotify AB</p>
                     </div>
                 </div>
             </div>
 
+            <!-- Right Side Panel (Lyrics & Queue) -->
+            <div class="right-panel">
+                <div class="panel-box lyrics-panel">
+                    <div class="panel-header">
+                        <h3>Lyrics · Daylight</h3>
+                        <label for="lyrics-toggle" class="panel-close" title="Close"><i class="fa-solid fa-xmark"></i></label>
+                    </div>
+                    <div class="lyrics-body">
+                        <p class="lyric-muted">Telling myself I won't go there</p>
+                        <p class="lyric-active">Oh, I love it and I hate it at the same time</p>
+                        <p class="lyric-active">You and I drink the poison from the same vine</p>
+                        <p class="lyric-muted">Oh, I love it and I hate it at the same time</p>
+                        <p class="lyric-muted">Hiding all of our sins from the daylight</p>
+                        <p class="lyric-muted">From the daylight, running from the daylight</p>
+                    </div>
+                </div>
+
+                <div class="panel-box queue-panel">
+                    <div class="panel-header">
+                        <h3>Queue</h3>
+                        <label for="queue-toggle" class="panel-close" title="Close"><i class="fa-solid fa-xmark"></i></label>
+                    </div>
+                    <p class="queue-label">Now playing</p>
+                    <div class="queue-item active">
+                        <img src="./assets/album_picture.jpeg" alt="Daylight">
+                        <div>
+                            <h4>Daylight</h4>
+                            <p>David Kushner</p>
+                        </div>
+                    </div>
+                    <p class="queue-label">Next in queue</p>
+                    <div class="queue-item">
+                        <img src="./assets/card2img.jpeg" alt="Today's Top Hits">
+                        <div>
+                            <h4>Blinding Lights</h4>
+                            <p>The Weeknd</p>
+                        </div>
+                    </div>
+                    <div class="queue-item">
+                        <img src="./assets/card9img.jpeg" alt="Midnight Synth">
+                        <div>
+                            <h4>Midnight City</h4>
+                            <p>M83</p>
+                        </div>
+                    </div>
+                    <div class="queue-item">
+                        <img src="./assets/card3img.jpeg" alt="Lofi Beats">
+                        <div>
+                            <h4>Warm Rain</h4>
+                            <p>Lofi Beats</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Music Player -->
             <div class="music-player">
+                <!-- Current Song Track -->
                 <div class="song-track">
-                    <img src="./assets/album_picture.jpeg" class="song-track-image">
+                    <img src="./assets/album_picture.jpeg" class="song-track-image" alt="Daylight">
                     <div class="song-track-info">
                         <h4>Daylight</h4>
-                        <p>David Krushner</p>
+                        <p>David Kushner</p>
                     </div>
                     <div class="song-track-icons">
-                        <img src="./assets/album_icon1.png" title="Saved" class="song-track-icon">
-                        <img src="./assets/album_icon2.png" title="Mini Player" class="song-track-icon" style="height: 2.75rem; margin-top: -0.375rem;">
+                        <input type="checkbox" id="save-toggle" class="toggle-input" checked>
+                        <label for="save-toggle" class="save-btn" title="Save to Liked Songs">
+                            <img src="./assets/album_icon1.png" class="song-track-icon saved-icon" alt="Saved">
+                            <img src="./assets/album_icon3.png" class="song-track-icon unsaved-icon" alt="Add to Liked Songs">
+                        </label>
+
+                        <input type="checkbox" id="miniplayer-toggle" class="toggle-input">
+                        <label for="miniplayer-toggle" class="control-toggle-btn" title="Miniplayer">
+                            <img src="./assets/album_icon2.png" class="song-track-icon" alt="Miniplayer">
+                            <span class="active-dot"></span>
+                        </label>
                     </div>
-                    
                 </div>
+
+                <!-- Playback Controls -->
                 <div class="player">
                     <div class="player-controls">
-                        <img src="./assets/player_icon1.png" title="Shuffle" class="player-control-icon">
-                        <img src="./assets/player_icon2.png" title="Previous" class="player-control-icon">
-                        <img src="./assets/player_icon3.png" title="Pause" class="player-control-icon" style="opacity: 1; height: 2rem;">
-                        <img src="./assets/player_icon4.png" title="Next" class="player-control-icon">
-                        <img src="./assets/player_icon5.png" title="Repeat" class="player-control-icon">
+                        <input type="checkbox" id="shuffle-toggle" class="toggle-input">
+                        <label for="shuffle-toggle" class="player-control-btn" title="Enable shuffle">
+                            <img src="./assets/player_icon1.png" class="player-control-icon" alt="Shuffle">
+                            <span class="active-dot"></span>
+                        </label>
+
+                        <button class="player-control-btn" title="Previous">
+                            <img src="./assets/player_icon2.png" class="player-control-icon" alt="Previous">
+                        </button>
+
+                        <label for="play-toggle" class="player-play-btn" title="Play / Pause">
+                            <img src="./assets/player_icon3.png" class="player-play-icon play-icon" alt="Play">
+                            <img src="./assets/pause_icon.png" class="player-play-icon pause-icon" alt="Pause">
+                        </label>
+
+                        <button class="player-control-btn" title="Next">
+                            <img src="./assets/player_icon4.png" class="player-control-icon" alt="Next">
+                        </button>
+
+                        <input type="checkbox" id="repeat-toggle" class="toggle-input">
+                        <label for="repeat-toggle" class="player-control-btn" title="Enable repeat">
+                            <img src="./assets/player_icon5.png" class="player-control-icon" alt="Repeat">
+                            <span class="active-dot"></span>
+                        </label>
                     </div>
                     <div class="playback-bar">
-                        <span class="current-time">0.00</span>
-                        <input type="range" min="0" max="100" class="progress-bar" step="1">
-                        <span class="total-time">3.33</span>
+                        <span class="current-time"></span>
+                        <div class="progress-track">
+                            <div class="progress-fill">
+                                <span class="progress-thumb"></span>
+                            </div>
+                        </div>
+                        <span class="total-time">3:33</span>
                     </div>
                 </div>
+
+                <!-- Controls Panel -->
                 <div class="controls">
                     <div class="control-icons">
-                        <img src="./assets/controls_icon1.png" class="control-icon" style="height: 2.7rem; margin-top: -0.6rem;">
-                        <img src="./assets/controls_icon2.png" class="control-icon" style="height: 2.7rem; margin-top: -0.6rem;">
-                        <img src="./assets/controls_icon3.png" class="control-icon">
-                        <img src="./assets/controls_icon4.png" class="control-icon">
-                        <img src="./assets/controls_icon5.png" class="control-icon" style="height: 2.7rem; margin-top: -0.6rem;">
-                        <input type="range" min="0" max="100" class="volume-bar control-icon" step="1">
+                        <input type="checkbox" id="now-playing-toggle" class="toggle-input">
+                        <label for="now-playing-toggle" class="control-toggle-btn" title="Now playing view">
+                            <img src="./assets/controls_icon1.png" class="control-icon" alt="Now playing">
+                            <span class="active-dot"></span>
+                        </label>
+
+                        <input type="checkbox" id="lyrics-toggle" class="toggle-input">
+                        <label for="lyrics-toggle" class="control-toggle-btn" title="Lyrics">
+                            <img src="./assets/controls_icon2.png" class="control-icon" alt="Lyrics">
+                            <span class="active-dot"></span>
+                        </label>
+
+                        <input type="checkbox" id="queue-toggle" class="toggle-input">
+                        <label for="queue-toggle" class="control-toggle-btn" title="Queue">
+                            <img src="./assets/controls_icon3.png" class="control-icon" alt="Queue">
+                            <span class="active-dot"></span>
+                        </label>
+
+                        <input type="checkbox" id="device-toggle" class="toggle-input">
+                        <label for="device-toggle" class="control-toggle-btn" title="Connect to a device">
+                            <img src="./assets/controls_icon4.png" class="control-icon" alt="Devices">
+                            <span class="active-dot"></span>
+                        </label>
+
+                        <input type="checkbox" id="mute-toggle" class="toggle-input">
+                        <label for="mute-toggle" class="mute-btn" title="Mute / Unmute">
+                            <img src="./assets/controls_icon5.png" class="control-icon volume-icon" alt="Volume">
+                            <img src="./assets/controls_icon7.png" class="control-icon muted-icon" alt="Muted">
+                        </label>
+
+                        <input type="range" min="0" max="100" value="75" class="volume-bar" step="1">
+
+                        <input type="checkbox" id="fullscreen-toggle" class="toggle-input">
+                        <label for="fullscreen-toggle" class="control-toggle-btn" title="Full screen">
+                            <img src="./assets/controls_icon6.png" class="control-icon" alt="Fullscreen">
+                            <span class="active-dot"></span>
+                        </label>
                     </div>
                 </div>
             </div>
